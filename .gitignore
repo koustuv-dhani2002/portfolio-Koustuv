@@ -1,0 +1,10 @@
+node_modules/
+.next/
+.vercel/
+.env*
+!.env.example
+.playwright-mcp/
+*.tsbuildinfo
+
+.hallmark/
+.vercel

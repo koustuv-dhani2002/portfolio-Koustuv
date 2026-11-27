@@ -1,0 +1,176 @@
+/* Aesthetic Floating Music Widget Styling */
+
+.aesthetic-floating-container {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 99;
+}
+
+/* Collapsed Mini Pill */
+.aesthetic-floating-pill {
+  display: flex;
+  align-items: center;
+  background: #FAF6ED;
+  border-radius: 40px;
+  padding: 6px 10px;
+  gap: 10px;
+  max-width: 330px;
+  box-shadow: 0 10px 30px -4px rgba(220, 100, 70, 0.28),
+              0 4px 12px rgba(0, 0, 0, 0.06);
+  border: 1.5px solid rgba(255, 175, 150, 0.6);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.aesthetic-floating-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px -4px rgba(220, 100, 70, 0.35);
+}
+
+.aesthetic-pill-avatar-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+
+.aesthetic-pill-circle-img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid #FAF6ED;
+  box-shadow: 0 4px 12px rgba(220, 100, 70, 0.4);
+  position: relative;
+  background: #111;
+}
+
+.aesthetic-pill-circle-img.spinning {
+  animation: spin-circle-art 12s linear infinite;
+}
+
+.aesthetic-pill-circle-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.35);
+}
+
+.aesthetic-pill-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  min-width: 0;
+  flex: 1;
+  text-align: left;
+}
+
+.pill-status-label {
+  font-family: var(--font-mono, monospace);
+  font-size: 9px;
+  font-weight: 700;
+  color: #FF6B52;
+  letter-spacing: 0.8px;
+}
+
+.pill-title-label {
+  font-family: var(--font-body), sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: #2D2825;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 160px;
+}
+
+/* Glowing Yellow Play Button in Mini Pill */
+.aesthetic-pill-play-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #F4ED73;
+  box-shadow: 0 4px 14px rgba(240, 235, 100, 0.7);
+  border: none;
+  color: #2C281F;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+}
+
+.aesthetic-pill-play-btn:hover {
+  transform: scale(1.1);
+}
+
+.pill-pause-bars {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.pill-pause-bars i {
+  display: block;
+  width: 2.5px;
+  height: 10px;
+  background: #2C281F;
+  border-radius: 1px;
+}
+
+.pill-play-triangle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 1px;
+}
+
+.aesthetic-pill-expand-arrow {
+  background: rgba(0, 0, 0, 0.04);
+  border: none;
+  color: #8C827A;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+
+.aesthetic-pill-expand-arrow:hover {
+  background: #2D2825;
+  color: #FAF6ED;
+}
+
+/* Expanded Card in Widget */
+.aesthetic-floating-expanded {
+  animation: expand-pop 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes expand-pop {
+  from { opacity: 0; transform: scale(0.95) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@media (max-width: 600px) {
+  .aesthetic-floating-container {
+    bottom: 16px;
+    left: 16px;
+    right: 16px;
+  }
+  .aesthetic-floating-pill {
+    max-width: 100%;
+    width: 100%;
+    box-sizing: border-box;
+  }
+}

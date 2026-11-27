@@ -1,0 +1,618 @@
+/* Aesthetic Peach/Cream Music Player (Exact Match to Screenshot) */
+
+.aesthetic-player-outer {
+  width: 400px;
+  max-width: 100%;
+  background: linear-gradient(155deg, #FFB9A1 0%, #FFA487 100%);
+  border-radius: 36px;
+  padding: 28px 24px 32px;
+  box-shadow: 0 28px 56px -12px rgba(235, 115, 80, 0.38),
+              0 14px 28px -14px rgba(0, 0, 0, 0.12);
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  font-family: var(--font-body), sans-serif;
+  color: #2C2623;
+  margin: auto;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Outer Top Bar */
+.aesthetic-outer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 0 6px;
+}
+
+.aesthetic-track-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: rgba(60, 25, 15, 0.85);
+  text-transform: uppercase;
+}
+
+.aesthetic-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #9ca3af;
+  transition: all 0.2s ease;
+}
+
+.aesthetic-live-dot.live {
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981;
+  animation: pulse-dot 1.5s infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
+}
+
+.aesthetic-outer-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.aesthetic-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  color: #4A2214;
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: all 0.15s ease;
+}
+
+.aesthetic-pill-btn:hover {
+  background: #FFFFFF;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.aesthetic-pill-btn.minimize {
+  padding: 5px 8px;
+}
+
+/* Floating Inner Cream Card */
+.aesthetic-player-inner {
+  background: #FAF6ED;
+  border-radius: 28px;
+  padding: 34px 28px 28px;
+  box-shadow: 0 16px 36px -4px rgba(100, 40, 20, 0.14),
+              0 4px 12px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  box-sizing: border-box;
+}
+
+/* Circular Artwork Stage */
+.aesthetic-circle-stage {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.aesthetic-art-halo {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(230, 95, 60, 0.45) 0%, rgba(255, 175, 150, 0) 70%);
+  filter: blur(12px);
+  pointer-events: none;
+}
+
+.aesthetic-circle-art {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid #FAF6ED;
+  box-shadow: 0 12px 28px -2px rgba(160, 50, 25, 0.35);
+  position: relative;
+  background: #111;
+  transition: transform 0.4s ease;
+}
+
+.aesthetic-circle-art.spinning {
+  animation: spin-circle-art 18s linear infinite;
+}
+
+@keyframes spin-circle-art {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.circle-art-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.35); /* Crops out YouTube thumbnail letterbox black bars */
+  display: block;
+}
+
+/* Track Metadata */
+.aesthetic-track-meta {
+  text-align: center;
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+.aesthetic-title {
+  font: 700 19px/1.25 var(--font-display), sans-serif;
+  color: #2D2825;
+  margin: 0 0 5px;
+  letter-spacing: -0.3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 8px;
+}
+
+.aesthetic-artist {
+  font-family: var(--font-body), sans-serif;
+  font-size: 13px;
+  color: #948A83;
+  margin: 0;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 8px;
+}
+
+/* Secondary Actions Row: Shuffle, Heart, Volume */
+.aesthetic-actions-row {
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  margin-bottom: 24px;
+  padding: 0 12px;
+  position: relative;
+}
+
+.aesthetic-icon-btn {
+  background: transparent;
+  border: none;
+  color: #968D85;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+  padding: 0;
+}
+
+.aesthetic-icon-btn:hover {
+  color: #2D2825;
+  transform: scale(1.12);
+}
+
+.aesthetic-icon-btn.active {
+  color: #FF6B52;
+}
+
+.aesthetic-icon-btn.heart-btn.liked {
+  color: #FF5A5F;
+  transform: scale(1.15);
+  animation: heart-pop 0.3s ease;
+}
+
+@keyframes heart-pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+  100% { transform: scale(1.15); }
+}
+
+/* Volume Anchor & Popover */
+.aesthetic-volume-anchor {
+  position: relative;
+}
+
+.aesthetic-volume-popover {
+  position: absolute;
+  bottom: 42px;
+  right: -20px;
+  background: #FFFFFF;
+  border-radius: 18px;
+  padding: 8px 14px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 20;
+  animation: popover-fade 0.15s ease-out;
+}
+
+@keyframes popover-fade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.popover-mute-btn {
+  background: transparent;
+  border: none;
+  color: #4A403A;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 0;
+}
+
+.popover-vol-slider {
+  width: 80px;
+  height: 4px;
+  accent-color: #FF6B52;
+  cursor: pointer;
+}
+
+.popover-vol-label {
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  color: #888;
+  min-width: 26px;
+}
+
+/* Scrubber & Timeline */
+.aesthetic-scrubber-block {
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.aesthetic-timeline-track {
+  position: relative;
+  height: 4px;
+  background: #ECE4D7;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.aesthetic-timeline-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, #FFC4A8 0%, #FF7F62 100%);
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.aesthetic-timeline-thumb {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #FF6248;
+  box-shadow: 0 1px 4px rgba(255, 98, 72, 0.6);
+  pointer-events: none;
+  transition: transform 0.1s ease;
+}
+
+.aesthetic-timeline-input {
+  position: absolute;
+  inset: -8px 0;
+  width: 100%;
+  height: 20px;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 4;
+}
+
+.aesthetic-time-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  color: #A39990;
+  font-weight: 500;
+}
+
+/* Playback Controls Row: Prev, Glowing Lime Button, Next */
+.aesthetic-controls-row {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 32px;
+}
+
+.aesthetic-nav-btn {
+  background: transparent;
+  border: none;
+  color: #9C938B;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  transition: all 0.2s ease;
+  padding: 0;
+}
+
+.aesthetic-nav-btn:hover {
+  color: #2D2825;
+  transform: scale(1.15);
+}
+
+/* Central Glowing Yellow Button (Exact Match to Screenshot) */
+.aesthetic-play-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #F4ED73;
+  box-shadow: 0 8px 24px rgba(240, 235, 100, 0.7);
+  border: none;
+  color: #2C281F;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.aesthetic-play-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 10px 28px rgba(240, 235, 100, 0.9);
+}
+
+.aesthetic-play-btn:active {
+  transform: scale(0.95);
+}
+
+.pause-bars-icon {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pause-bars-icon i {
+  display: block;
+  width: 3px;
+  height: 14px;
+  background: #2C281F;
+  border-radius: 1px;
+}
+
+.play-triangle-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 2px;
+}
+
+/* Slide-Up Playlist Drawer */
+.aesthetic-playlist-drawer {
+  position: absolute;
+  inset: 0;
+  background: #FAF6ED;
+  border-radius: 36px;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+  animation: slide-up-aesthetic 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slide-up-aesthetic {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.aesthetic-drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  background: linear-gradient(135deg, #FFB89F 0%, #FFA487 100%);
+  color: #381C10;
+}
+
+.aesthetic-drawer-header h4 {
+  margin: 0;
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.aesthetic-drawer-close {
+  background: rgba(255, 255, 255, 0.4);
+  border: none;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #381C10;
+  cursor: pointer;
+}
+
+.aesthetic-drawer-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 0;
+}
+
+.aesthetic-drawer-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s ease;
+  color: #2D2825;
+}
+
+.aesthetic-drawer-item:hover {
+  background: rgba(255, 175, 145, 0.12);
+}
+
+.aesthetic-drawer-item.current {
+  background: rgba(255, 160, 130, 0.2);
+  border-left: 4px solid #FF6B52;
+}
+
+.aesthetic-drawer-idx {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  color: #A39990;
+  width: 22px;
+}
+
+.aesthetic-mini-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+
+.aesthetic-mini-eq i {
+  display: block;
+  width: 3px;
+  background: #FF6B52;
+  border-radius: 1px;
+  animation: mini-eq-bounce 0.8s ease-in-out infinite alternate;
+}
+
+.aesthetic-mini-eq i:nth-child(1) { height: 10px; animation-delay: 0.1s; }
+.aesthetic-mini-eq i:nth-child(2) { height: 6px; animation-delay: 0.3s; }
+.aesthetic-mini-eq i:nth-child(3) { height: 12px; animation-delay: 0.2s; }
+
+@keyframes mini-eq-bounce {
+  0% { transform: scaleY(0.3); }
+  100% { transform: scaleY(1); }
+}
+
+.aesthetic-drawer-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.aesthetic-item-title {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #2D2825;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.aesthetic-item-artist {
+  display: block;
+  font-size: 11px;
+  color: #8E847C;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.aesthetic-item-thumb img {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.aesthetic-drawer-footer {
+  padding: 14px 20px;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  background: #FAF6ED;
+}
+
+.aesthetic-load-toggle {
+  width: 100%;
+  padding: 10px;
+  background: #2D2825;
+  color: #FFF;
+  border: none;
+  border-radius: 12px;
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.aesthetic-load-toggle:hover {
+  background: #FF6B52;
+}
+
+.aesthetic-load-form {
+  display: flex;
+  gap: 6px;
+}
+
+.aesthetic-load-input {
+  flex: 1;
+  padding: 8px 12px;
+  font-size: 11px;
+  font-family: var(--font-mono, monospace);
+  border: 1px solid #DDD;
+  border-radius: 8px;
+  background: #FFF;
+}
+
+.aesthetic-load-submit {
+  padding: 8px 14px;
+  background: #2D2825;
+  color: #FFF;
+  border: none;
+  border-radius: 8px;
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.aesthetic-load-cancel {
+  padding: 8px 10px;
+  background: transparent;
+  border: 1px solid #DDD;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Floating Widget Adjustment */
+.aesthetic-player-outer.widget-mode {
+  width: 360px;
+}

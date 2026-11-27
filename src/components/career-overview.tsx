@@ -1,0 +1,62 @@
+import { chapters, experience, profile } from "@/content/profile";
+import { Icon } from "./icon";
+import "./career-overview.css";
+
+export function CareerOverview() {
+  return (
+    <div className="career-overview">
+      <div className="career-heading">
+        <h3>
+          A few chapters<span className="glitch-dot">.</span>
+        </h3>
+      </div>
+      <div className="career-list">
+        {chapters.map(({ company, focus, period }) => {
+          const roles = experience.filter((role) => role.company === company);
+          return (
+            <details
+              className="career-chapter"
+              name="career-chapters"
+              key={company}
+            >
+              <summary>
+                <span className="career-company">{company}</span>
+                <span className="career-focus">{focus}</span>
+                <span className="career-period">{period}</span>
+                <span className="career-expand" aria-hidden="true">
+                  <span />
+                  <span />
+                </span>
+                <span className="sr-only"> — view roles and dates</span>
+              </summary>
+              <div className="career-roles">
+                {roles.map((role) => (
+                  <article
+                    className="career-role"
+                    key={`${role.role}-${role.dates}`}
+                  >
+                    <p className="career-date">
+                      {role.dates}
+                      {role.current && (
+                        <span className="career-current">Current</span>
+                      )}
+                    </p>
+                    <div>
+                      <h4>{role.role}</h4>
+                      <p>{role.description}</p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </details>
+          );
+        })}
+      </div>
+      <div className="career-footer">
+        <a href={profile.linkedin} target="_blank" rel="noreferrer">
+          Full history on LinkedIn <Icon name="arrow-up-right" />
+        </a>
+      </div>
+    </div>
+  );
+}
