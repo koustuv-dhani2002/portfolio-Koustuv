@@ -8,51 +8,51 @@ import "./mobile-skill-factory.css";
 
 const rooms = [
   {
-    name: "AI Agents",
-    station: "Orchestration bay",
+    name: "Liferay DXP & OSGi",
+    station: "Module foundry",
     description:
-      "Connecting reasoning, tools and feedback into useful workflows.",
-    steps: "Plan / Act / Observe",
+      "Architecting custom MVC portlets, Service Builder, and OSGi bundles for Liferay DXP 7.4.",
+    steps: "Design / Bundle / Deploy",
     kind: "agents",
   },
   {
-    name: "Computer Vision",
-    station: "Optics workshop",
+    name: "Portal Migrations",
+    station: "Upgrade bay",
     description:
-      "Exploring what machines see, from images to meaningful signals.",
-    steps: "Capture / Detect / Understand",
+      "Leading end-to-end DXP 7.1/7.2 to 7.4 migrations, refactoring legacy hooks to OOTB.",
+    steps: "Audit / Refactor / Upgrade",
     kind: "vision",
   },
   {
-    name: "Explainable AI",
-    station: "Inspection lab",
+    name: "Performance & Diagnostics",
+    station: "Telemetry lab",
     description:
-      "Looking beyond predictions to understand how a model arrived there.",
-    steps: "Predict / Inspect / Explain",
+      "Hunting memory leaks and bottlenecks via heap dump analysis, logs, and Glowroot.",
+    steps: "Profile / Trace / Optimize",
     kind: "explain",
   },
   {
-    name: "Infrastructure Engineering",
+    name: "Cloud PaaS/SaaS & Infra",
     station: "Power & systems",
     description:
-      "Building the systems and services that bring ideas into the real world.",
+      "Deploying Elasticsearch, SSO, LDAP, Docker, and clustering across cloud and on-prem.",
     steps: "Connect / Deploy / Operate",
     kind: "infra",
   },
   {
-    name: "Design Thinking",
-    station: "Prototype studio",
+    name: "Client Extensions & Objects",
+    station: "Extension studio",
     description:
-      "Turning questions into experiments, then learning from what happens.",
-    steps: "Ask / Prototype / Iterate",
+      "Building React-based workflows, Liferay Objects, and Spring Boot microservices cleanly.",
+    steps: "Model / Extend / Ship",
     kind: "design",
   },
   {
-    name: "Human-AI Collaboration",
-    station: "Control room",
+    name: "VAPT & Security Hardening",
+    station: "Security vault",
     description:
-      "Exploring how people and intelligent tools can work better together.",
-    steps: "Listen / Collaborate / Refine",
+      "Executing VAPT/SAST remediation, SSL/TLS hardening, and patching critical CVEs.",
+    steps: "Scan / Patch / Harden",
     kind: "human",
   },
 ] as const;

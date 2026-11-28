@@ -4,7 +4,7 @@ export const profile = {
   firstName: "Koustuv",
   lastName: "Dhani",
   wordmark: "KOUSTUV",
-  email: "Koustuvdhani@gmail.com",
+  email: "koustuvdhani@gmail.com",
   phone: "+91 73280 59119",
   location: "Electronics City, Bengaluru, KA",
   linkedin: "https://www.linkedin.com/in/koustuv-dhani-838151225/",
@@ -118,6 +118,28 @@ export const certifications = [
   "Liferay DXP 7.4 – Mastering Workspace & Tooling",
   "Liferay DXP 7.4 – Mastering Backend Client Extensions",
   "Docker for the Absolute Beginner",
+] as const;
+
+export const technicalSkills = [
+  {
+    category: "Languages",
+    items: "Java, JSP, Servlets, Spring Boot, React.js, JavaScript, HTML5, CSS3, REST APIs",
+  },
+  {
+    category: "Liferay Stack",
+    items:
+      "Liferay DXP 7.4/7.2/7.1, Commerce, Cloud PaaS/SaaS, Service Builder, Client Extensions, Liferay Objects, Fragments, MVC Portlets, Theme Builder, Liferay APIs, OOTB Features",
+  },
+  {
+    category: "Dev Tools",
+    items:
+      "Git, Docker, Gradle, Blade CLI, IntelliJ IDEA, Eclipse, VS Code, Glowroot, Heap Dump Analysis, Log Analysis",
+  },
+  {
+    category: "Integration & Infra",
+    items:
+      "Elasticsearch, SSO, LDAP, IAM, Clustering, SSL/TLS, JSONWS, Microservices, CI/CD, DevOps Collaboration",
+  },
 ] as const;
 
 export const featuredProjects = [

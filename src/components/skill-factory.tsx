@@ -25,43 +25,45 @@ const serverReducedMotion = () => true;
 
 const interests = [
   {
-    name: "AI Agents",
-    detail: "Reason. Act. Learn.",
+    name: "Liferay DXP & OSGi",
+    detail: "Modular. Scalable. Enterprise.",
     description:
-      "Connecting reasoning, tools and feedback into useful workflows.",
+      "Architecting custom MVC portlets, Service Builder, and OSGi bundles for Liferay DXP 7.4.",
     kind: "agents",
   },
   {
-    name: "Computer Vision",
-    detail: "A different way of seeing.",
-    description: "Turning images into meaningful signals and understanding.",
+    name: "Portal Migrations",
+    detail: "Upgrade without downtime.",
+    description:
+      "Leading end-to-end DXP 7.1/7.2 to 7.4 migrations, refactoring legacy hooks to OOTB.",
     kind: "vision",
   },
   {
-    name: "Explainable AI",
-    detail: "Look beyond the prediction.",
-    description: "Understanding what a model sees and why it makes a decision.",
+    name: "Performance & Diagnostics",
+    detail: "Root cause, not guesswork.",
+    description:
+      "Hunting memory leaks and bottlenecks via heap dump analysis, logs, and Glowroot.",
     kind: "explain",
   },
   {
-    name: "Infra Engineering",
-    detail: "Make the idea work.",
+    name: "Cloud PaaS/SaaS & Infra",
+    detail: "Make the platform resilient.",
     description:
-      "Building the systems and services that bring ideas into the real world.",
+      "Deploying Elasticsearch, SSO, LDAP, Docker, and clustering across cloud and on-prem.",
     kind: "infra",
   },
   {
-    name: "Design Thinking",
-    detail: "Stay curious. Keep making.",
+    name: "Client Extensions & Objects",
+    detail: "Decoupled by design.",
     description:
-      "Turning questions into experiments, then learning from what happens.",
+      "Building React-based workflows, Liferay Objects, and Spring Boot microservices cleanly.",
     kind: "design",
   },
   {
-    name: "Human-AI Collaboration",
-    detail: "Better, together.",
+    name: "VAPT & Security Hardening",
+    detail: "Secure from the source.",
     description:
-      "Exploring how people and intelligent tools can work better together.",
+      "Executing VAPT/SAST remediation, SSL/TLS hardening, and patching critical CVEs.",
     kind: "human",
   },
 ] as const;
@@ -117,7 +119,7 @@ function Portrait({
         <SkillMachine kind={interest.kind} />
         <span className="walk-comic-word">
           {
-            ["THINK!", "LOOK!", "WHY?", "BUILD!", "WHAT IF?", "TOGETHER!"][
+            ["OSGi!", "UPGRADE!", "TRACE!", "DEPLOY!", "BUILD!", "SECURE!"][
               index
             ]
           }

@@ -55,7 +55,7 @@ const SEED_ENTRIES: GuestbookEntry[] = [
   {
     id: "seed-4",
     name: "Sarah Lin",
-    affiliation: "Tech Talent Lead, Singapore",
+    affiliation: "Tech Talent Lead, Bengaluru",
     message: "Stumbled upon your site while looking for senior Liferay / Java backend specialists. The Bluedart case study is top tier.",
     stamp: "🚀",
     timestamp: "Nov 18, 2026",

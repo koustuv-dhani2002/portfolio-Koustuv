@@ -5,12 +5,12 @@ import { useEffect, useRef, useState } from "react";
 import { profile } from "@/content/profile";
 
 const interests = profile.interests || [
-  "AI Agents",
-  "Computer Vision",
-  "Explainable AI",
-  "Infrastructure Engineering",
-  "Design Thinking",
-  "Human-AI Collaboration",
+  "Liferay DXP 7.4",
+  "Java & Spring Boot",
+  "OSGi Architecture",
+  "Portal Migrations",
+  "Client Extensions & Objects",
+  "VAPT & SAST Security",
 ];
 
 export function InterestsMarquee() {

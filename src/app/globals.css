@@ -65,10 +65,12 @@ button:focus-visible {
 }
 .desktop-nav {
   display: flex;
-  gap: 32px;
+  align-items: center;
+  gap: clamp(14px, 2vw, 32px);
 }
 .desktop-nav a {
   font-size: 14px;
+  white-space: nowrap;
 }
 .desktop-nav a:hover {
   text-decoration: underline;
@@ -521,8 +523,9 @@ footer .eyebrow {
     margin-left: 20px;
   }
 }
-@media (max-width: 560px) {
-  .desktop-nav {
+@media (max-width: 960px) {
+  .desktop-nav,
+  .header-note {
     display: none;
   }
   .menu-button {
@@ -577,6 +580,8 @@ footer .eyebrow {
       transition: none;
     }
   }
+}
+@media (max-width: 560px) {
   h1 {
     font-size: 12.2vw;
     line-height: 0.95;
@@ -836,10 +841,11 @@ footer .eyebrow {
 .intro-portrait {
   position: absolute;
   display: block;
-  width: 137%;
+  width: 122%;
   max-width: none;
   height: auto;
-  left: -2%;
+  left: 50%;
+  transform: translateX(-50%);
   bottom: 0;
 }
 .portrait-star {
@@ -936,7 +942,8 @@ footer .eyebrow {
 
   .intro-portrait {
     width: 118%;
-    left: 6%;
+    left: 50%;
+    transform: translateX(-50%);
   }
   .portrait-star {
     font-size: 48px;
