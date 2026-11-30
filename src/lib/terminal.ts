@@ -14,7 +14,7 @@ qn <your question>     Ask about ${profile.name}'s work and interests
 clear                  Clear the screen
 exit                   Seal the hatch
 
-Try: qn What did ${profile.name} build for Bluedart on Liferay DXP?
+Try: qn What did ${profile.name} build on Liferay DXP?
 Use ↑ / ↓ for command history. Escape closes the terminal.
 
 Only qn sends your question and public portfolio facts to OpenAI.

@@ -5,13 +5,12 @@ export const profile = {
   lastName: "Dhani",
   wordmark: "KOUSTUV",
   email: "koustuvdhani@gmail.com",
-  phone: "+91 73280 59119",
   location: "Electronics City, Bengaluru, KA",
   linkedin: "https://www.linkedin.com/in/koustuv-dhani-838151225/",
-  github: "https://github.com/koustuv",
-  githubUsername: "koustuv",
+  github: "https://github.com/koustuv-dhani2002",
+  githubUsername: "koustuv-dhani2002",
   medium: "https://medium.com/@koustuvdhani",
-  sourceCode: "https://github.com/koustuv/portfolio",
+  sourceCode: "https://github.com/koustuv-dhani2002/portfolio-Koustuv",
   resume: "/resume.pdf",
   statement: {
     line1: "Liferay Backend Developer & Solutions Specialist.",
@@ -25,7 +24,7 @@ export const profile = {
   ],
   aboutParagraphs: [
     "As a Liferay Backend Developer at Liferay India Pvt. Ltd. (Global Services Team), I specialize in enterprise portal architectures, OSGi module development, and large-scale migrations to Liferay DXP 7.4. I focus on high-availability deployments, VAPT/SAST security hardening, and performance diagnostics.",
-    "From diagnosing complex memory leaks via heap dump analysis to engineering Spring Boot microservices and modular Client Extensions, I build reliable, production-grade solutions for global enterprise clients including Bluedart.",
+    "From diagnosing complex memory leaks via heap dump analysis to engineering Spring Boot microservices and modular Client Extensions, I build reliable, production-grade solutions for global enterprise clients.",
   ],
   interests: [
     "Liferay DXP 7.4",
@@ -78,7 +77,7 @@ export const experience: Experience[] = [
     company: "Liferay India Pvt. Ltd.",
     dates: "Aug 2023 – Apr 2024",
     description:
-      "Developed 10+ Liferay Custom MVC Portlet Modules. Led end-to-end Bluedart portal migration from DXP 7.1 to 7.4. Executed VAPT/SAST remediation, patched Spring Framework CVEs, reduced ticket turnaround via Glowroot monitoring, and shipped Client Extensions.",
+      "Developed 10+ Liferay Custom MVC Portlet Modules. Led end-to-end enterprise portal migration from DXP 7.1 to 7.4, auditing all modules, upgrading themes, and replacing legacy hooks with OOTB solutions. Executed VAPT/SAST remediation, patched Spring Framework CVEs, reduced ticket turnaround via Glowroot monitoring, and shipped Client Extensions.",
     current: false,
   },
   {
@@ -144,7 +143,7 @@ export const technicalSkills = [
 
 export const featuredProjects = [
   {
-    repo: "bluedart-client-portal",
+    repo: "enterprise-client-portal",
     title: "Enterprise Portal Architecture & Integration",
     category: "LIFERAY DXP / SPRING BOOT / ELASTICSEARCH",
     art: "system",
@@ -152,7 +151,7 @@ export const featuredProjects = [
       "Engineered customer-facing modules, VAPT audit remediation, SSO/LDAP integration, and Spring-based microservices as Client Extensions with zero-downtime deployments.",
   },
   {
-    repo: "bluedart-portal-upgrade",
+    repo: "enterprise-portal-upgrade",
     title: "Large-Scale Portal Modernization (DXP 7.1 → 7.4)",
     category: "OSGi / UPGRADE PLANNER / ARCHITECTURE",
     art: "vision",

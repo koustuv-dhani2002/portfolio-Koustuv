@@ -122,9 +122,7 @@ export function CareerOverview() {
         <div className="career-meta">
           <span>{profile.location}</span>
           <span aria-hidden="true">·</span>
-          <a href={`tel:${profile.phone.replace(/\s+/g, "")}`}>
-            {profile.phone}
-          </a>
+          <a href={`mailto:${profile.email}`}>{profile.email}</a>
         </div>
         <a
           className="career-linkedin"

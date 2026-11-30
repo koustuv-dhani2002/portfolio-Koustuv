@@ -20,5 +20,5 @@ ${JSON.stringify({
   experience,
   education: agentResources.education,
   notes:
-    "Koustuv Dhani is an Associate Product Support Engineer & Liferay Backend Developer at Liferay India Pvt. Ltd. (Global Services Team) with 3+ years of full-time enterprise experience. B.Tech in CSE from ITER, Bhubaneswar (CGPA: 8.09/10). Specializes in Liferay DXP 7.4, Java, OSGi, portal migrations, and performance optimization for clients like Bluedart.",
+    "Koustuv Dhani is an Associate Product Support Engineer & Liferay Backend Developer at Liferay India Pvt. Ltd. (Global Services Team) with 3+ years of full-time enterprise experience. B.Tech in CSE from ITER, Bhubaneswar (CGPA: 8.09/10). Specializes in Liferay DXP 7.4, Java, OSGi, portal migrations, and performance optimization for global enterprise clients.",
 })}`;

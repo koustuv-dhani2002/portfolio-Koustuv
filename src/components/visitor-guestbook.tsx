@@ -27,43 +27,8 @@ const STAMP_OPTIONS = [
   { emoji: "🐾", label: "Wanderer" },
 ];
 
-const SEED_ENTRIES: GuestbookEntry[] = [
-  {
-    id: "seed-1",
-    name: "Arjun Mehta",
-    affiliation: "Principal Architect, Bengaluru",
-    message: "That OSGi service leak diagnostic was legendary. Love the warm paper aesthetic and the retro radio corner!",
-    stamp: "⚡",
-    timestamp: "Nov 24, 2026",
-  },
-  {
-    id: "seed-2",
-    name: "Elena Rostova",
-    affiliation: "Design Technologist, Berlin",
-    message: "The tactile mechanical clicks and secret terminal hatch are unbelievable craft. 10/10 developer portfolio.",
-    stamp: "👾",
-    timestamp: "Nov 22, 2026",
-  },
-  {
-    id: "seed-3",
-    name: "Devansh Sharma",
-    affiliation: "Fellow Rider & Photographer",
-    message: "That Western Ghats ridge motorcycle frame is breathtaking! Doing that trail next monsoon season for sure.",
-    stamp: "📸",
-    timestamp: "Nov 20, 2026",
-  },
-  {
-    id: "seed-4",
-    name: "Sarah Lin",
-    affiliation: "Tech Talent Lead, Bengaluru",
-    message: "Stumbled upon your site while looking for senior Liferay / Java backend specialists. The Bluedart case study is top tier.",
-    stamp: "🚀",
-    timestamp: "Nov 18, 2026",
-  },
-];
-
 export function VisitorGuestbook() {
-  const [entries, setEntries] = useState<GuestbookEntry[]>(SEED_ENTRIES);
+  const [entries, setEntries] = useState<GuestbookEntry[]>([]);
   const [name, setName] = useState("");
   const [affiliation, setAffiliation] = useState("");
   const [message, setMessage] = useState("");
@@ -78,7 +43,7 @@ export function VisitorGuestbook() {
       if (saved) {
         const parsed: GuestbookEntry[] = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.length > 0) {
-          setEntries([...parsed, ...SEED_ENTRIES]);
+          setEntries(parsed);
         }
       }
     } catch {}
@@ -238,33 +203,52 @@ export function VisitorGuestbook() {
 
         {/* Ledger Entries List */}
         <div className="guestbook-entries-pane" aria-label="Guestbook entries ledger">
-          <div className="guestbook-entries-grid">
-            {entries.map((entry) => (
-              <article key={entry.id} className="guestbook-card">
-                <div className="guestbook-card-top">
-                  <div className="guestbook-card-author">
-                    <span className="guestbook-avatar" aria-hidden="true">
-                      {entry.stamp}
-                    </span>
-                    <div>
-                      <h4 className="guestbook-author-name">{entry.name}</h4>
-                      {entry.affiliation && (
-                        <p className="guestbook-author-affil">{entry.affiliation}</p>
-                      )}
-                    </div>
-                  </div>
-                  <div className="guestbook-card-meta">
-                    {entry.isUserSubmission && (
-                      <span className="guestbook-new-pill">YOU</span>
-                    )}
-                    <time className="guestbook-date">{entry.timestamp}</time>
+          {entries.length === 0 ? (
+            <div className="guestbook-card">
+              <div className="guestbook-card-top">
+                <div className="guestbook-card-author">
+                  <span className="guestbook-avatar" aria-hidden="true">
+                    ✍️
+                  </span>
+                  <div>
+                    <h4 className="guestbook-author-name">Open Visitor Log</h4>
+                    <p className="guestbook-author-affil">Stored locally in your browser</p>
                   </div>
                 </div>
+              </div>
+              <p className="guestbook-card-text">
+                No notes yet — stamp and sign the form on the left to leave the first entry in your session log.
+              </p>
+            </div>
+          ) : (
+            <div className="guestbook-entries-grid">
+              {entries.map((entry) => (
+                <article key={entry.id} className="guestbook-card">
+                  <div className="guestbook-card-top">
+                    <div className="guestbook-card-author">
+                      <span className="guestbook-avatar" aria-hidden="true">
+                        {entry.stamp}
+                      </span>
+                      <div>
+                        <h4 className="guestbook-author-name">{entry.name}</h4>
+                        {entry.affiliation && (
+                          <p className="guestbook-author-affil">{entry.affiliation}</p>
+                        )}
+                      </div>
+                    </div>
+                    <div className="guestbook-card-meta">
+                      {entry.isUserSubmission && (
+                        <span className="guestbook-new-pill">YOU</span>
+                      )}
+                      <time className="guestbook-date">{entry.timestamp}</time>
+                    </div>
+                  </div>
 
-                <p className="guestbook-card-text">“{entry.message}”</p>
-              </article>
-            ))}
-          </div>
+                  <p className="guestbook-card-text">“{entry.message}”</p>
+                </article>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </section>

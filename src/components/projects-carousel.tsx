@@ -1,6 +1,6 @@
 "use client";
 import "./projects-carousel.css";
-import { profile } from "@/content/profile";
+import { featuredProjects, profile } from "@/content/profile";
 import { PanelLoader } from "./panel-loader";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
@@ -192,7 +192,9 @@ export function ProjectsCarousel({
       </noscript>
       <div className="repo-toolbar">
         <span className="repo-label">
-          {data ? `${data.total} public projects` : "From GitHub"}
+          {data && data.total > 0
+            ? `${data.total} public projects`
+            : `${featuredProjects.length} featured case studies`}
         </span>
       </div>
       <div
@@ -227,14 +229,7 @@ export function ProjectsCarousel({
             go(page + (dx < 0 ? 1 : -1));
         }}
       >
-        {error ? (
-          <div className="repo-message" role="alert">
-            <p>{error}</p>
-            <button onClick={() => setRetry((value) => value + 1)}>
-              Try again
-            </button>
-          </div>
-        ) : loading && !data ? (
+        {loading && !data ? (
           <div role="status">
             {visible ? (
               <PanelLoader />
@@ -242,8 +237,44 @@ export function ProjectsCarousel({
               <div className="repo-message">Loading projects…</div>
             )}
           </div>
-        ) : data?.total === 0 ? (
-          <div className="repo-message">No public projects to show yet.</div>
+        ) : !data || error || data.total === 0 ? (
+          <div className="repo-cards">
+            {featuredProjects.map((project, index) => (
+              <article
+                className="repo-card"
+                key={project.repo}
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`${index + 1} of ${featuredProjects.length}: ${project.title}`}
+              >
+                <div className="repo-card-top">
+                  <span className="repo-rank">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className="repo-stars">Enterprise</span>
+                </div>
+                <div className="repo-details">
+                  <h3>
+                    <a href={profile.resume} target="_blank" rel="noreferrer">
+                      {project.title}
+                    </a>
+                  </h3>
+                  <p>{project.description}</p>
+                  <div className="repo-card-bottom">
+                    <span className="repo-label">{project.category}</span>
+                    <a
+                      href={profile.resume}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`View ${project.title} in resume`}
+                    >
+                      View in resume
+                    </a>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
         ) : (
           <AnimatePresence mode="wait" initial={false} custom={direction}>
             <motion.div
